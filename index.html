@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="bg">
+        <h1 id="text1">Simple Weather App</h1>
+       
+        <input type="text" id="CityName" placeholder="Search for a city">
+
+        <button  onclick="convert()"  id="btn1">SUBMIT</button>
+
+         
+<div id="error"></div>
+        <div id="result"></div>
+        
+        
+
+    </div>
+
+    <script>
+
+        var key = "38d53d2a9d1c4f9caa311854251507";
+
+        function convert(){
+
+            var CityName = document.getElementById("CityName").value;
+           
+            
+
+            if(CityName === "")return;
+
+            document.getElementById("error").innerHTML = "";
+            fetch(`https://api.weatherapi.com/v1/current.json?key=${key}&q=${CityName}`)
+            .then(res => res.json())
+            .then(data =>{
+                console.log(data);
+                if(data.error){
+                    document.getElementById("error").innerHTML = data.error.message;
+                    return;
+
+                }
+
+                
+
+                var div = document.createElement("div")
+                div.classList.add("div1");
+
+                if(CityName = data.location.country){
+                     document.getElementById("result").appendChild(div);
+                }
+
+                
+                
+
+                var countryname = document.createElement("p")
+                countryname.innerText = data.location.country + ","+ data.location.name;
+                countryname.classList.add("countrytext")
+                
+
+                var time = document.createElement("p")
+                time.innerText = data.location.localtime;
+                time.classList.add("timetext");
+                
+                var sup = document.createElement("sup")
+                sup.innerText = "C";
+
+                var p = document.createElement("h1")
+                p.innerHTML = data.current.temp_c + "<sup>°C</sup>";
+                p.classList.add("temp");
+
+                var icon = document.createElement("img")
+                icon.src = "https:" + data.current.condition.icon;
+                icon.classList.add("icon")
+
+                var mosam = document.createElement("p")
+                mosam.innerText = data.current.condition.text;
+                mosam.classList.add("last");
+
+                
+              
+
+               
+
+                
+                
+
+                
+                div.appendChild(countryname);
+                div.appendChild(p);
+                div.appendChild(icon);
+                div.appendChild(mosam);
+                
+                
+
+                document.getElementById("CityName").value = "";
+                
+                
+               error = function(){
+                    div.remove();
+                }
+                
+                
+                
+            })
+            
+            .catch(error =>{
+                document.getElementById("error").innerHTML = `Something went wrong: ${error.message}`;
+                console.error(error);
+                
+               
+            })
+
+        
+            
+
+           
+            
+        };
+    </script>
+</body>
+</html>
